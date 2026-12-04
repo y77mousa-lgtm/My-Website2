@@ -631,6 +631,24 @@ body{direction:rtl;overflow-x:hidden}
 }
 .cover-info h3{font-size:1rem;font-weight:800;margin-bottom:6px;color:var(--gray-900)}
 .cover-info p{color:var(--gray-500);margin-bottom:14px;line-height:1.6;font-size:.82rem;flex-grow:1}
+/* كبسولات معلومات المذكرة (عدد الصفحات / نموذج الإجابة) */
+.cover-meta{
+  display:flex;flex-wrap:wrap;gap:8px;
+  margin-bottom:14px;
+  justify-content:flex-start
+}
+.cover-meta-pill{
+  display:inline-flex;align-items:center;
+  font-size:.813rem;font-weight:700;line-height:1;
+  padding:7px 11px;border-radius:999px;
+  background:var(--navy-50);color:var(--navy);
+  border:1px solid var(--navy-100);
+  white-space:nowrap
+}
+.cover-meta-pill-gold{
+  background:var(--gold-50);color:var(--gold-dark);
+  border:1px solid var(--gold-light)
+}
 .cover-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .cover-actions .btn{width:100%;padding:12px 14px;font-size:.88rem;white-space:nowrap}
 .cover-actions .btn-coming-soon{grid-column:1/-1}
