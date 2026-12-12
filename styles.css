@@ -16,6 +16,7 @@
   --gray-100:#F0F0EE;
   --gray-200:#E2E2DF;
   --gray-500:#7A7A78;
+  --gray-600:#6B6B69;
   --gray-700:#3D3D3B;
   --gray-900:#1A1A18;
   --shadow:0 2px 8px rgba(10,22,40,.06);
@@ -26,6 +27,8 @@
   --radius-lg:24px;
   --radius-xl:32px;
   --transition:.3s cubic-bezier(.4,0,.2,1);
+  /* إزاحة التمرير — تُحدَّث من JS بارتفاع شريط التنقل + شريط الترم */
+  --sticky-offset:140px;
 }
 
 html{
@@ -35,6 +38,9 @@ html{
   background:var(--gray-50);
   scroll-behavior:smooth;
 }
+
+/* كل قسم له معرّف يتوقف تحت شريط التنقل + شريط الترم (الإزاحة تُحدَّث من JS) */
+section[id],header[id]{scroll-margin-top:var(--sticky-offset)}
 
 body{direction:rtl;overflow-x:hidden}
 
@@ -129,7 +135,12 @@ body{direction:rtl;overflow-x:hidden}
   transform:translateY(-1px)!important
 }
 
-.mobile-toggle{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+/* هدف لمس 44×44 على الأقل (مقاس الرسم الداخلي 24×26 كما هو) */
+.mobile-toggle{
+  display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  min-width:44px;min-height:44px;padding:0;
+  background:none;border:none;cursor:pointer
+}
 .mobile-toggle span{display:block;width:24px;height:2.5px;background:#fff;border-radius:2px;transition:var(--transition)}
 .mobile-toggle.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
 .mobile-toggle.active span:nth-child(2){opacity:0}
@@ -406,6 +417,11 @@ body{direction:rtl;overflow-x:hidden}
 /* ===== مرحلة/صف بلا محتوى في الترم الحالي ===== */
 .stage-card.is-unavailable,.grade-card.is-unavailable,.sample-tab.is-unavailable{display:none}
 
+/* ===== الترم غير المعروض لا يُرسَم من أول لحظة =====
+   (data-term على <html> يُضبط في <head> قبل أول layout، فلا تُحمَّل أغلفة الترم الآخر) */
+html[data-term="t1"] .sample-cover-card[data-term="t2"],
+html[data-term="t2"] .sample-cover-card[data-term="t1"]{display:none}
+
 /* ===== ملاحظة «قيد الإعداد» أسفل شبكة العينات ===== */
 .term-wip-note{
   display:flex;align-items:flex-start;gap:10px;
@@ -415,6 +431,26 @@ body{direction:rtl;overflow-x:hidden}
 }
 .term-wip-note svg{color:var(--gold-dark);flex-shrink:0;margin-top:4px}
 .term-wip-note strong{color:var(--gold-dark)}
+/* الملاحظة داخل صندوق الصف — سطر مستقل تحت العنوان وفوق الشبكة */
+.grade-result .term-wip-note{
+  flex:1 1 100%;max-width:none;margin:0;padding:12px 16px;
+  background:#fff;font-size:.86rem
+}
+
+/* ===== مفتاح الترم داخل قسم الأسعار ===== */
+.pricing-term-switch{
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;
+  width:fit-content;margin:-14px auto 30px;padding:6px;
+  background:var(--gray-50);border:1px solid var(--gray-200);border-radius:999px
+}
+.pricing-term-lead{font-size:.8rem;font-weight:800;color:var(--gray-600);padding:0 8px}
+.pricing-term-switch .term-chip{
+  background:#fff;border-color:var(--gray-200);color:var(--gray-700);
+  padding:7px 16px;font-size:.82rem;border-radius:999px;box-shadow:none
+}
+.pricing-term-switch .term-chip:hover{background:var(--navy-50);border-color:var(--gold);color:var(--navy);transform:none}
+.pricing-term-switch .term-chip.is-active{background:var(--navy);border-color:var(--navy);color:#fff}
+.pricing-term-switch .term-chip:focus-visible{outline:2px solid var(--gold-dark);outline-offset:2px}
 
 @media(max-width:640px){
   .term-bar{top:62px}
@@ -649,13 +685,31 @@ body{direction:rtl;overflow-x:hidden}
   background:var(--gold-50);color:var(--gold-dark);
   border:1px solid var(--gold-light)
 }
-.cover-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cover-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto}
+/* بطاقة بزر واحد (قريبًا / بلا سعر) — الزر يمتد بعرض البطاقة */
+.cover-actions .btn:only-child{grid-column:1/-1}
 .cover-actions .btn{width:100%;padding:12px 14px;font-size:.88rem;white-space:nowrap}
 .cover-actions .btn-coming-soon{grid-column:1/-1}
+
+/* وصف بطاقات الترم الثاني — لون أغمق (≥4.5:1 على الأبيض) */
+.sample-cover-card[data-term="t2"] .cover-info p{color:var(--gray-600)}
+/* كبسولة «السعر عند الطلب» — لمنتج لم يُحدَّد سعره بعد */
+.cover-meta-pill-warn{background:#fff7ed;color:#9a3412;border:1px solid #fed7aa}
 
 /* زر صغير */
 .btn-sm{padding:9px 16px;font-size:.82rem;font-weight:700}
 .btn-coming-soon{display:block;text-align:center;padding:8px 10px;font-size:.78rem;font-weight:800;border-radius:8px;background:var(--navy);color:var(--gold);border:2px dashed var(--gold);cursor:default;letter-spacing:.04em}
+
+/* زر غير متاح (قريبًا / لم يُحدَّد سعره) — يبدو معطّلاً فعلًا */
+.cover-actions .btn-soon,.cover-overlay .btn-soon{
+  background:var(--navy-50);color:var(--gray-700);
+  border:1px dashed var(--navy-100);
+  box-shadow:none;cursor:not-allowed;pointer-events:none;
+  opacity:1
+}
+.cover-actions .btn-soon:hover,.cover-overlay .btn-soon:hover{
+  transform:none;box-shadow:none;background:var(--navy-50)
+}
 
 .samples-note{
   display:flex;align-items:center;justify-content:center;gap:8px;
@@ -942,8 +996,10 @@ body{direction:rtl;overflow-x:hidden}
 .payment-card span{font-size:.92rem;color:var(--gray-500);font-family:monospace;letter-spacing:.5px}
 .copy-btn{
   margin-right:auto;background:none;border:1px solid var(--gray-200);
-  border-radius:8px;padding:6px 8px;cursor:pointer;
-  color:var(--gray-500);transition:var(--transition)
+  border-radius:8px;cursor:pointer;
+  width:44px;height:44px;flex-shrink:0;
+  display:inline-flex;align-items:center;justify-content:center;
+  color:var(--gray-600);transition:var(--transition)
 }
 .copy-btn:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
 .contact-buttons{display:flex;flex-wrap:wrap;gap:12px}
@@ -1068,3 +1124,33 @@ body{direction:rtl;overflow-x:hidden}
   .cover-info h3{font-size:.9rem}
   .cover-info{padding:14px 14px 16px}
 }
+
+/* ============================================================
+   ≤480px — عمود واحد بعرض كامل
+   العمودان عند 360–480px يضيّقان البطاقة إلى حدّ يدفع زر «اطلب الآن»
+   خارج حدودها (زر 88px داخل 146px لبطاقتين)، فنُبدّل الشبكة إلى عمود
+   واحد والأزرار إلى عرض البطاقة. 480px لأن 430px (أشهر عرض آيفون) يقع
+   في النطاق نفسه ويعاني العَرَض ذاته.
+============================================================ */
+@media(max-width:480px){
+  .samples-grid{
+    grid-template-columns:1fr;
+    max-width:100%;gap:18px
+  }
+  .sample-cover-card{width:100%;min-width:0}
+  .cover-info{padding:16px}
+  .cover-info h3{font-size:1rem;margin-bottom:8px}
+  /* الوصف: ارتفاع تلقائي — لا صندوق ثابت يقصّ النص */
+  .cover-info p{
+    flex:none;min-height:0;margin-bottom:12px;
+    font-size:.84rem;line-height:1.65;overflow:visible
+  }
+  /* الأزرار تحت بعضها بعرض البطاقة كاملًا مع فاصل واضح */
+  .cover-actions{grid-template-columns:1fr;gap:10px}
+  .cover-actions .btn{
+    width:100%;padding:14px 16px;font-size:.92rem;white-space:normal
+  }
+  .cover-meta{margin-bottom:12px}
+  .cover-meta-pill{font-size:.78rem}
+}
+
