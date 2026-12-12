@@ -27,9 +27,18 @@
   --radius-lg:24px;
   --radius-xl:32px;
   --transition:.3s cubic-bezier(.4,0,.2,1);
-  /* إزاحة التمرير — تُحدَّث من JS بارتفاع شريط التنقل + شريط الترم */
-  --sticky-offset:140px;
+  /* ارتفاعات حقيقية يقرأها JS؛ الشريط داخل التدفق ويلتصق تحت شريط التنقل */
+  --nav-h:80px;          /* ارتفاع شريط التنقل في التدفق (قبل التمرير) */
+  --nav-sticky-h:64px;   /* ارتفاعه بعد التمرير */
+  --bar-h:57px;          /* ارتفاع شريط الترم */
+  --sticky-offset:133px; /* --nav-sticky-h + --bar-h + فاصل بسيط */
+  --hero-pad-top:140px;
 }
+
+@media(min-width:769px){
+  :root{--nav-h:84px;--nav-sticky-h:68px;--bar-h:59px;--sticky-offset:139px;--hero-pad-top:140px}
+}
+@media(max-width:900px){:root{--hero-pad-top:120px}}
 
 html{
   font-family:"Cairo","Segoe UI",Tahoma,Geneva,Verdana,sans-serif;
@@ -39,8 +48,8 @@ html{
   scroll-behavior:smooth;
 }
 
-/* كل قسم له معرّف يتوقف تحت شريط التنقل + شريط الترم (الإزاحة تُحدَّث من JS) */
-section[id],header[id]{scroll-margin-top:var(--sticky-offset)}
+/* كل قسم وكل هدف رابط (#id) يتوقف تحت الشريطين، لا خلفهما */
+[id]{scroll-margin-top:var(--sticky-offset)}
 
 body{direction:rtl;overflow-x:hidden}
 
@@ -393,12 +402,13 @@ body{direction:rtl;overflow-x:hidden}
 .term-chip.is-active .term-chip-state{background:rgba(10,22,40,.16)}
 
 /* ===== شريط الترم اللاصق — يظهر بعد الهيرو ===== */
+/* شريط الترم داخل التدفق (sticky): يأخذ مساحته من الصفحة، فيبدأ المحتوى
+   تحته، ثم يلتصق أسفل شريط التنقل أثناء التمرير بدل أن يطفو فوق العناوين. */
 .term-bar{
-  position:fixed;top:70px;left:0;right:0;z-index:999;
-  opacity:0;transform:translateY(-14px);pointer-events:none;
-  transition:opacity var(--transition),transform var(--transition);
+  position:sticky;top:var(--nav-sticky-h);margin-top:var(--nav-h);
+  left:0;right:0;z-index:999;
+  opacity:1;transform:none;pointer-events:auto
 }
-.term-bar.is-visible{opacity:1;transform:none;pointer-events:auto}
 .term-bar-inner{
   display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;
   width:fit-content;margin:0 auto;padding:8px 10px;
@@ -453,7 +463,6 @@ html[data-term="t2"] .sample-cover-card[data-term="t1"]{display:none}
 .pricing-term-switch .term-chip:focus-visible{outline:2px solid var(--gold-dark);outline-offset:2px}
 
 @media(max-width:640px){
-  .term-bar{top:62px}
   .term-bar-lead{display:none}
   .term-pick{gap:8px;margin-bottom:26px}
   .term-chip{padding:8px 13px;font-size:.8rem}
@@ -1152,5 +1161,14 @@ html[data-term="t2"] .sample-cover-card[data-term="t1"]{display:none}
   }
   .cover-meta{margin-bottom:12px}
   .cover-meta-pill{font-size:.78rem}
+}
+
+/* ============================================================
+   تعويض الهيرو عن مساحة الشريطين في التدفق
+   الشريط اللاصق أصبح عنصرًا حقيقيًا قبل الهيرو؛ نطرح ارتفاعيه من حشوه
+   العلوي حتى يبقى محتوى الهيرو في موضعه الأصلي تقريبًا بلا قفزة مفاجئة.
+============================================================ */
+.hero{
+  padding-top:max(0px,calc(var(--hero-pad-top) - var(--nav-h) - var(--bar-h)))
 }
 

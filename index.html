@@ -2047,20 +2047,34 @@
     const navbar  = document.getElementById('navbar');
     const termBar = document.getElementById('termBar');
 
-    /* إزاحة التمرير = ارتفاع شريط التنقل + شريط الترم (تُستخدم في scroll-margin-top) */
+    /* ===== القياسات الحقيقية للشريطين — تُقرأ من DOM لا من ثوابت CSS =====
+       --nav-h          : ارتفاع شريط التنقل في التدفق (يُضبط مرة عند التحميل)
+       --nav-sticky-h   : ارتفاعه اللحظي (يتغيّر عند تصغيره بعد التمرير)
+       --bar-h          : ارتفاع شريط الترم الفعلي
+       --sticky-offset  : المجموع + فاصل، ويُستخدم في scroll-margin-top لكل قسم/رابط
+    */
+    const rootEl = document.documentElement;
+    function setFlowNavHeight() {
+      if (navbar) rootEl.style.setProperty('--nav-h', navbar.offsetHeight + 'px');
+    }
     function syncStickyOffset() {
       if (!navbar) return;
-      const barOn = termBar && !termBar.hidden && termBar.classList.contains('is-visible');
-      /* offsetTop/offsetHeight قياسات تخطيط — لا تتأثر بحركة transform أثناء الظهور */
-      const bottom = barOn ? (termBar.offsetTop + termBar.offsetHeight)
-                           : (navbar.offsetTop + navbar.offsetHeight);
-      document.documentElement.style.setProperty('--sticky-offset', Math.round(bottom + 12) + 'px');
+      const navH = navbar.offsetHeight;
+      const barH = (termBar && !termBar.hidden) ? termBar.offsetHeight : 0;
+      rootEl.style.setProperty('--nav-sticky-h', navH + 'px');
+      rootEl.style.setProperty('--bar-h', barH + 'px');
+      rootEl.style.setProperty('--sticky-offset', Math.round(navH + barH + 12) + 'px');
     }
-    window.addEventListener('resize', syncStickyOffset, { passive: true });
+    setFlowNavHeight();
+    syncStickyOffset();
+    /* شريط التنقل يتغيّر ارتفاعه بحركة انتقالية عند التمرير، والخط يتحمّل بعد التحميل؛
+       نعيد القراءة بعد كل تغيير حتى يبقى الالتصاق والإزاحة مطابقين للواقع. */
+    navbar.addEventListener('transitionend', syncStickyOffset);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncStickyOffset);
+    window.addEventListener('resize', () => { setFlowNavHeight(); syncStickyOffset(); }, { passive: true });
 
     window.addEventListener('scroll', () => {
       navbar.classList.toggle('scrolled', window.scrollY > 70);
-      if (termBar) termBar.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.75);
       syncStickyOffset();
     }, { passive: true });
 
