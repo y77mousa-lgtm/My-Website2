@@ -591,6 +591,12 @@ html[data-term="t2"] .sample-cover-card[data-term="t1"]{display:none}
   border-color:var(--gold-light)
 }
 .sample-cover-card.hidden{display:none}
+/* بطاقة دليل المعلم — الرابط يغلّف البطاقة كاملة بمظهر البطاقات العادية */
+a.teacher-guide-card{text-decoration:none;color:inherit}
+/* قسم بطاقات المعلم — للترم الثاني فقط، وبطاقة واحدة بحجم بطاقات العينات */
+html[data-term="t1"] .teacher-cards-section{display:none}
+.teacher-cards-grid{grid-template-columns:1fr;max-width:267px;margin:0 auto}
+@media(max-width:480px){.teacher-cards-grid{max-width:100%}}
 
 /* تمييز الفئات بألوان مختلفة */
 .sample-cover-card[data-category="arabic"]:hover{border-color:var(--navy-light)}
