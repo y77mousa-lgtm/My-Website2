@@ -677,6 +677,10 @@ html[data-term="t1"] .teacher-cards-section{display:none}
 [data-category="exams"] .cover-category{
   color:#7c3aed;background:#f5f3ff;border:1px solid #ddd6fe
 }
+/* لون فئة ليلة الامتحان — تربية دينية */
+[data-category="exam-night"] .cover-category{
+  color:#0f766e;background:#f0fdfa;border:1px solid #99f6e4
+}
 [data-category="coming-soon"] .cover-category{
   color:var(--gray-500);background:var(--gray-100);border:1px solid var(--gray-200)
 }
