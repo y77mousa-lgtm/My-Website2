@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- الترم المفتوح يُعلَن قبل أول رسم، حتى لا تُحمَّل أغلفة الترم الآخر -->
-  <script>(function(){var m=(location.hash||'').match(/[#&]term=(t2)/);document.documentElement.dataset.term=m?m[1]:'t1';})();</script>
+  <script>(function(){var m=(location.hash||'').match(/[#&]term=(t1|t2)/);document.documentElement.dataset.term=m?m[1]:'t2';})();</script>
   <title>مذكرات اللغة العربية | مُصمّمة بالذكاء الاصطناعي — الترم الأول والثاني 2027</title>
   <meta name="description" content="مذكرات لغة عربية احترافية مُصمّمة بالذكاء الاصطناعي — الترم الأول والثاني 2027، من الثالث الابتدائي حتى الثاني الثانوي. جاهزة للتخصيص باسم المدرس وبيانات المدرسة — ملفات PDF جاهزة للطباعة.">
   <link rel="icon" type="image/png" sizes="32x32" href="logo/favicon-32.png">
@@ -59,12 +59,12 @@
   <div class="term-bar" id="termBar" hidden role="group" aria-label="التبديل بين الترمات">
     <div class="container term-bar-inner">
       <span class="term-bar-lead">تصفّح حسب الترم</span>
-      <button type="button" class="term-chip term-chip-sm is-active" data-term="t1" aria-pressed="true">
-        <span class="term-chip-name">الترم الأول</span>
-        <span class="term-chip-state">جاهز</span>
-      </button>
-      <button type="button" class="term-chip term-chip-sm" data-term="t2" aria-pressed="false">
+      <button type="button" class="term-chip term-chip-sm is-active" data-term="t2" aria-pressed="true">
         <span class="term-chip-name">الترم الثاني</span>
+        <span class="term-chip-state">المتاح الآن</span>
+      </button>
+      <button type="button" class="term-chip term-chip-sm" data-term="t1" aria-pressed="false">
+        <span class="term-chip-name">الترم الأول</span>
         <span class="term-chip-state">جاهز</span>
       </button>
     </div>
@@ -139,12 +139,12 @@
         <!-- البوابة كلها في ثابت واحد: T2_PUBLISHED داخل الـ JavaScript. -->
         <div class="term-pick" hidden role="group" aria-label="اختيار الترم الدراسي">
           <span class="term-pick-label">اختر الترم</span>
-          <button type="button" class="term-chip is-active" data-term="t1" aria-pressed="true">
-            <span class="term-chip-name">الترم الأول 2027</span>
-            <span class="term-chip-state">جاهز</span>
-          </button>
-          <button type="button" class="term-chip" data-term="t2" aria-pressed="false">
+          <button type="button" class="term-chip term-chip-primary is-active" data-term="t2" aria-pressed="true">
             <span class="term-chip-name">الترم الثاني 2027</span>
+            <span class="term-chip-state">المتاح الآن</span>
+          </button>
+          <button type="button" class="term-chip term-chip-secondary" data-term="t1" aria-pressed="false">
+            <span class="term-chip-name">الترم الأول 2027</span>
             <span class="term-chip-state">جاهز</span>
           </button>
         </div>
@@ -2180,11 +2180,11 @@
       <!-- مفتاح الترم داخل الأسعار — يغيّر نص رسالة الطلب في كل بطاقة سعر -->
       <div class="pricing-term-switch fade-up" role="group" aria-label="اختيار الترم الدراسي في الأسعار">
         <span class="pricing-term-lead">الترم:</span>
-        <button type="button" class="term-chip term-chip-sm is-active" data-term="t1" aria-pressed="true">
-          <span class="term-chip-name">الترم الأول</span>
-        </button>
-        <button type="button" class="term-chip term-chip-sm" data-term="t2" aria-pressed="false">
+        <button type="button" class="term-chip term-chip-sm is-active" data-term="t2" aria-pressed="true">
           <span class="term-chip-name">الترم الثاني</span>
+        </button>
+        <button type="button" class="term-chip term-chip-sm" data-term="t1" aria-pressed="false">
+          <span class="term-chip-name">الترم الأول</span>
         </button>
       </div>
       <div class="pricing-grid fade-up">
@@ -2824,7 +2824,7 @@
       /* التهيئة الأولى — الترم من رابط الصفحة، ولا يُفتح إلا بعد بوابة النشر */
       const urlTerm  = (location.hash.match(/[#&]term=(t\d+)/) || [])[1];
       const hasCards = [...liveKeys].some(k => k.split(':')[0] === urlTerm);
-      currentTerm = (GATE_OPEN && hasCards) ? urlTerm : 't1';
+      currentTerm = (GATE_OPEN && hasCards) ? urlTerm : (GATE_OPEN ? 't2' : 't1');
       document.documentElement.dataset.term = currentTerm;
 
       refreshAvailability();

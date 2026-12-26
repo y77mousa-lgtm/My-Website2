@@ -401,6 +401,43 @@ body{direction:rtl;overflow-x:hidden}
 }
 .term-chip.is-active .term-chip-state{background:rgba(10,22,40,.16)}
 
+/* ===== رقّتا الترم في الهيرو: «الترم الثاني» هو الزر الرئيسي الأبرز ===== */
+.term-pick .term-chip-primary{
+  font-size:1.08rem;font-weight:800;padding:15px 28px;border-radius:12px;gap:12px;
+  background:linear-gradient(135deg,#F7E3B0 0%,var(--gold) 46%,#BE9231 100%);
+  border:1px solid rgba(255,255,255,.45);
+  color:var(--navy);
+  box-shadow:0 0 0 4px rgba(212,168,67,.14),var(--glow-gold),0 16px 36px -14px rgba(212,168,67,.7);
+}
+.term-pick .term-chip-primary .term-chip-state{
+  font-size:.74rem;padding:3px 10px;background:var(--navy);color:#F7E3B0;letter-spacing:.01em
+}
+.term-pick .term-chip-primary:hover{
+  background:linear-gradient(135deg,#FCEBC2 0%,#E0B551 46%,#C79A35 100%);
+  border-color:rgba(255,255,255,.6);color:var(--navy);transform:translateY(-2px);
+  box-shadow:0 0 0 5px rgba(212,168,67,.18),var(--glow-gold),0 20px 44px -14px rgba(212,168,67,.8);
+}
+/* إذا اختار الزائر الترم الأول: يبقى زر الترم الثاني بارزًا بإطار ذهبي (غير مُفعّل) */
+.term-pick .term-chip-primary:not(.is-active){
+  background:rgba(212,168,67,.1);border:1.5px solid rgba(212,168,67,.6);
+  color:#F3DFAE;box-shadow:none;
+}
+.term-pick .term-chip-primary:not(.is-active) .term-chip-state{background:rgba(212,168,67,.2);color:#F7E3B0}
+.term-pick .term-chip-primary:not(.is-active):hover{
+  background:rgba(212,168,67,.18);border-color:var(--gold);color:#fff;box-shadow:none;
+}
+/* زر الترم الأول في الهيرو: ثانوي أصغر وأخفت */
+.term-pick .term-chip-secondary{
+  font-size:.84rem;font-weight:700;padding:11px 17px;border-radius:10px;gap:8px;
+  background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.74);
+}
+.term-pick .term-chip-secondary .term-chip-state{font-size:.66rem;padding:2px 8px;background:rgba(255,255,255,.09)}
+.term-pick .term-chip-secondary:hover{background:rgba(255,255,255,.1);color:#fff}
+.term-pick .term-chip-secondary.is-active{
+  background:var(--gold);border-color:var(--gold);color:var(--navy);box-shadow:var(--glow-gold);font-weight:800;
+}
+.term-pick .term-chip-secondary.is-active .term-chip-state{background:rgba(10,22,40,.16)}
+
 /* ===== شريط الترم اللاصق — يظهر بعد الهيرو ===== */
 /* شريط الترم داخل التدفق (sticky): يأخذ مساحته من الصفحة، فيبدأ المحتوى
    تحته، ثم يلتصق أسفل شريط التنقل أثناء التمرير بدل أن يطفو فوق العناوين. */
@@ -418,7 +455,7 @@ body{direction:rtl;overflow-x:hidden}
 }
 .term-bar .term-chip{background:var(--navy-50);border-color:var(--navy-100);color:var(--gray-700)}
 .term-bar .term-chip:hover{background:var(--navy-100);border-color:var(--gold);color:var(--navy)}
-.term-bar .term-chip.is-active{background:var(--gold);border-color:var(--gold-dark);color:var(--navy);box-shadow:none}
+.term-bar .term-chip.is-active{background:var(--gold);border-color:var(--gold-dark);color:var(--navy);box-shadow:none;font-weight:800}
 .term-bar .term-chip-state{background:rgba(10,22,40,.06)}
 .term-bar .term-chip.is-active .term-chip-state{background:rgba(10,22,40,.12)}
 .term-bar-lead{font-size:.76rem;font-weight:700;color:var(--gray-500);letter-spacing:.02em}
@@ -459,12 +496,21 @@ html[data-term="t2"] .sample-cover-card[data-term="t1"]{display:none}
   padding:7px 16px;font-size:.82rem;border-radius:999px;box-shadow:none
 }
 .pricing-term-switch .term-chip:hover{background:var(--navy-50);border-color:var(--gold);color:var(--navy);transform:none}
-.pricing-term-switch .term-chip.is-active{background:var(--navy);border-color:var(--navy);color:#fff}
+.pricing-term-switch .term-chip.is-active{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 0 0 2px var(--gold)}
 .pricing-term-switch .term-chip:focus-visible{outline:2px solid var(--gold-dark);outline-offset:2px}
 
 @media(max-width:640px){
   .term-bar-lead{display:none}
-  .term-pick{gap:8px;margin-bottom:26px}
+  .term-pick{gap:10px;margin-bottom:26px}
+  .term-pick-label{flex:1 1 100%;margin:0 0 2px}
+  .term-pick .term-chip-primary{
+    flex:1 1 100%;justify-content:center;min-height:56px;
+    font-size:1.02rem;padding:14px 18px;
+  }
+  .term-pick .term-chip-secondary{
+    flex:0 1 auto;align-self:center;justify-content:center;min-height:44px;
+    padding:10px 16px;font-size:.8rem;
+  }
   .term-chip{padding:8px 13px;font-size:.8rem}
   .term-chip-sm{padding:6px 11px;font-size:.76rem}
 }
